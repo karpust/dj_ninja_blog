@@ -1,0 +1,33 @@
+# Байт-код
+*.pyc
+__pycache__
+
+# Секреты, локальные настройки, примеры
+.env.*
+
+# Логи, временные папки
+logs/
+*.log
+
+# Тесты
+integration_tests/
+*.coverage
+htmlcov/
+#pytest_cache/
+
+# IDE
+.idea/
+
+# git и CI/CD конфигурация
+.git/
+.gitignore
+.pre-commit-config.yaml
+Makefile
+.github/
+
+# Документация
+readme.md
+
+# Dev зависимости
+requirements.in
+pyproject.toml
