@@ -15,6 +15,10 @@ psycopg2 = "^2.9.10"
 django-ninja-jwt = "^5.3.7"
 django-rest-framework = "^0.1.0"
 
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.1"
+pytest-django = "^4.11.1"
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
