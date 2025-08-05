@@ -1,17 +1,21 @@
 services:
   web:
+    container_name: backend
     build: .
     volumes:
-      - .:/backend
+      - .:/ninja_blog
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
-#    command: python manage.py runserver 0.0.0.0:8000
-    command: tail -f /dev/null
+#    command: tail -f /dev/null  # just for install django in
+    command: bash -c
+      "python manage.py migrate &&
+      python manage.py runserver 0.0.0.0:8000"
 
   db:
+    container_name: db
     image: postgres:16
     restart: always
     healthcheck:
@@ -20,7 +24,7 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - postgres_data:/var/lib/tasks_project/postgresql/data/
+      - db_data:/var/lib/tasks_project/postgresql/data/
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
@@ -29,4 +33,4 @@ services:
       - "5432:5432"
 
 volumes:
-  postgres_data:
+  db_data:

@@ -22,12 +22,10 @@ htmlcov/
 .git/
 .gitignore
 .pre-commit-config.yaml
-Makefile
+#Makefile
 .github/
 
 # Документация
 readme.md
 
-# Dev зависимости
-requirements.in
-pyproject.toml
+
