@@ -174,6 +174,9 @@ def test_update_article_forbidden(auth_client, create_user):
     assert response.status_code == 403
     data = response.json()
     assert data.get("error") == "Forbidden"
+    article.refresh_from_db()
+    assert article.title == "Other's article"
+    assert article.content == "Can't touch this"
 
 
 # -----------------------------------------------------------------------------delete

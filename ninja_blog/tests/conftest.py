@@ -2,15 +2,18 @@ import pytest
 from django.contrib.auth.models import User
 from rest_framework.test import APIClient
 
+
 @pytest.fixture
 def api_client():
     return APIClient()
+
 
 @pytest.fixture
 def create_user():
     def make_user(username="testuser", password="strongpassword"):
         return User.objects.create_user(username=username, password=password)
     return make_user
+
 
 @pytest.fixture
 def auth_client(create_user):

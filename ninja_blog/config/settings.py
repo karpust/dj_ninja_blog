@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'ninja_jwt',
     'users',
     'articles',
+    'comments',
 ]
 
 MIDDLEWARE = [
