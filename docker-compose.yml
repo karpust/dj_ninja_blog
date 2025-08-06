@@ -1,9 +1,12 @@
 services:
   web:
+    working_dir: /code/ninja_blog  # must be absolute path
     container_name: backend
     build: .
-    volumes:
-      - .:/ninja_blog
+#    volumes:
+#      - .:/ninja_blog  # just for dev
+    env_file:
+      - .env
     ports:
       - "8000:8000"
     depends_on:

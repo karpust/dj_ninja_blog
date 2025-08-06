@@ -1,19 +1,20 @@
 # Байт-код
 *.pyc
-__pycache__
+ninja_blog/__pycache__
 
 # Секреты, локальные настройки, примеры
 .env.*
 
 # Логи, временные папки
-#logs/
-#*.log
+ninja_blog/logs
+*.log
 
 # Тесты
-integration_tests/
+ninja_blog/tests/
 *.coverage
 htmlcov/
-#pytest_cache/
+pytest_cache/
+ninja_blog/pytest.ini
 
 # IDE
 .idea/
@@ -21,8 +22,12 @@ htmlcov/
 # git и CI/CD конфигурация
 .git/
 .gitignore
+.pre-commit-config.yaml
+Makefile
+.github/
 
+# Документация
+readme.md
 
-
-
-
+# Dev зависимости
+requirements.in

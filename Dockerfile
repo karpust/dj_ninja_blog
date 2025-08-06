@@ -9,7 +9,6 @@ RUN apt-get update && apt-get install -y \
     build-essential \
     libpq-dev \
     gcc \
-#    postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 
 # install dependencies
@@ -19,4 +18,4 @@ RUN python -m pip install --upgrade pip && pip install poetry && poetry config v
 
 RUN poetry install
 
-COPY ./ ./
+COPY ./ninja_blog ./ninja_blog
