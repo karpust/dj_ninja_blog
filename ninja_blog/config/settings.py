@@ -132,3 +132,61 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# чтобы не тянуть логи в гит:
+# создаю папку logs/ если её нет:
+LOG_DIR = os.path.join(BASE_DIR, "logs")  # полный путь
+os.makedirs(LOG_DIR, exist_ok=True)  # не райзить если уже существует
+
+def get_log_path(name):  # вернет полный путь к файлу логов
+    return os.path.join(LOG_DIR, name)
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {
+            "format": "[%(asctime)s] [%(levelname)s] %(message)s",
+            "datefmt": "%Y-%m-%d %H:%M:%S",
+        },
+    },
+    "handlers": {
+        "auth_file": {
+            "level": "INFO",
+            "class": "logging.FileHandler",
+            "formatter": "verbose",
+            "filename": get_log_path("users.log"),
+        },
+        "articles_file": {
+            "level": "INFO",
+            "class": "logging.FileHandler",
+            "formatter": "verbose",
+            "filename": get_log_path("articles.log"),
+        },
+        "comments_file": {
+            "level": "INFO",
+            "class": "logging.FileHandler",
+            "formatter": "verbose",
+            "filename": get_log_path("comments.log"),
+        },
+    },
+
+    "loggers": {
+        "users": {
+            "handlers": ["auth_file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "articles": {
+            "handlers": ["articles_file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "comments": {
+            "handlers": ["comments_file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+
+    }
+}

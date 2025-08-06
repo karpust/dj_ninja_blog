@@ -6,8 +6,8 @@ __pycache__
 .env.*
 
 # Логи, временные папки
-logs/
-*.log
+#logs/
+#*.log
 
 # Тесты
 integration_tests/
@@ -21,11 +21,8 @@ htmlcov/
 # git и CI/CD конфигурация
 .git/
 .gitignore
-.pre-commit-config.yaml
-#Makefile
-.github/
 
-# Документация
-readme.md
+
+
 
 
